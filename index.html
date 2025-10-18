@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>توقعات كأس العرب 2025</title>
+<style>
+body { font-family: Arial, sans-serif; direction: rtl; text-align: center; background: #f4f4f4; margin:0; padding:0;}
+header { background: #004080; color: #fff; padding: 20px 0; }
+h1, h2 { margin: 0 0 10px 0; }
+.groups, .knockouts { background: #fff; margin: 20px auto; padding: 20px; max-width: 700px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+button { padding: 10px 20px; margin: 10px; font-size: 16px; cursor: pointer; border:none; border-radius:5px;}
+footer { text-align: center; margin-top: 20px; font-size: 14px; color: #888; padding: 10px 0;}
+label { display: block; margin: 5px;}
+select, input { margin:5px; padding:5px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>كأس العرب 2025 - توقعاتك</h1>
+<img src="https://upload.wikimedia.org/wikipedia/en/1/1b/Arab_Cup_logo_2025.png" width="120" alt="Arab Cup 2025 Logo">
+</header>
+
+<section class="groups">
+<h2>المجموعات</h2>
+
+<!-- المجموعة 1 -->
+<div id="group1">
+<p>المجموعة 1: قطر، تونس، سوريا، فلسطين (اختر فريقين للتأهل)</p>
+<label><input type="checkbox" class="g1-team" value="قطر"> قطر</label>
+<label><input type="checkbox" class="g1-team" value="تونس"> تونس</label>
+<label><input type="checkbox" class="g1-team" value="سوريا"> سوريا</label>
+<label><input type="checkbox" class="g1-team" value="فلسطين"> فلسطين</label>
+</div>
+
+<!-- المجموعة 2 -->
+<div id="group2">
+<p>المجموعة 2: المغرب، السعودية، عمان، اليمن (اختر فريقين للتأهل)</p>
+<label><input type="checkbox" class="g2-team" value="المغرب"> المغرب</label>
+<label><input type="checkbox" class="g2-team" value="السعودية"> السعودية</label>
+<label><input type="checkbox" class="g2-team" value="عمان"> عمان</label>
+<label><input type="checkbox" class="g2-team" value="اليمن"> اليمن</label>
+</div>
+
+<!-- المجموعة 3 -->
+<div id="group3">
+<p>المجموعة 3: مصر، الأردن، الإمارات، الكويت (اختر فريقين للتأهل)</p>
+<label><input type="checkbox" class="g3-team" value="مصر"> مصر</label>
+<label><input type="checkbox" class="g3-team" value="الأردن"> الأردن</label>
+<label><input type="checkbox" class="g3-team" value="الإمارات"> الإمارات</label>
+<label><input type="checkbox" class="g3-team" value="الكويت"> الكويت</label>
+</div>
+
+<!-- المجموعة 4 -->
+<div id="group4">
+<p>المجموعة 4: الجزائر، العراق، البحرين، لبنان (اختر فريقين للتأهل)</p>
+<label><input type="checkbox" class="g4-team" value="الجزائر"> الجزائر</label>
+<label><input type="checkbox" class="g4-team" value="العراق"> العراق</label>
+<label><input type="checkbox" class="g4-team" value="البحرين"> البحرين</label>
+<label><input type="checkbox" class="g4-team" value="لبنان"> لبنان</label>
+</div>
+
+</section>
+
+<section class="darkhorse">
+<h2>توقع الحصان الأسود</h2>
+<select id="darkhorse">
+<option value="">اختر الحصان الأسود</option>
+<option>قطر</option><option>تونس</option><option>سوريا</option><option>فلسطين</option>
+<option>المغرب</option><option>السعودية</option><option>عمان</option><option>اليمن</option>
+<option>مصر</option><option>الأردن</option><option>الإمارات</option><option>الكويت</option>
+<option>الجزائر</option><option>العراق</option><option>البحرين</option><option>لبنان</option>
+</select>
+</section>
+
+<section class="top-scorer">
+<h2>توقع هداف البطولة</h2>
+<input type="text" id="topscorer" placeholder="اكتب اسم اللاعب">
+</section>
+
+<section class="knockouts">
+<h2>الأدوار الإقصائية</h2>
+<div id="quarterfinals"></div>
+<div id="semifinals"></div>
+<div id="finals"></div>
+</section>
+
+<section>
+<button onclick="generateKnockouts()">توليد الأدوار الإقصائية</button>
+<p id="selected-teams"></p>
+<button onclick="shareLink()">إنشاء رابط المشاركة</button>
+</section>
+
+<footer>
+تم إنشاء هذه الصفحة وتطويرها بواسطة <strong>معتز شرحبيل</strong>
+</footer>
+
+<script>
+// تقييد اختيار فريقين لكل مجموعة
+function limitCheckboxes(className){
+  const checkboxes = document.querySelectorAll(className);
+  checkboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      const checked = document.querySelectorAll(className + ':checked');
+      if (checked.length > 2){
+        cb.checked = false;
+        alert("يمكنك اختيار فريقين فقط من هذه المجموعة!");
+      }
+    });
+  });
+}
+
+limitCheckboxes('.g1-team');
+limitCheckboxes('.g2-team');
+limitCheckboxes('.g3-team');
+limitCheckboxes('.g4-team');
+
+// توليد الأدوار الإقصائية
+function generateKnockouts(){
+  const g1 = Array.from(document.querySelectorAll('.g1-team:checked')).map(cb => cb.value);
+  const g2 = Array.from(document.querySelectorAll('.g2-team:checked')).map(cb => cb.value);
+  const g3 = Array.from(document.querySelectorAll('.g3-team:checked')).map(cb => cb.value);
+  const g4 = Array.from(document.querySelectorAll('.g4-team:checked')).map(cb => cb.value);
+
+  const quarter = [...g1, ...g2, ...g3, ...g4];
+
+  let qHtml = '<h3>ربع النهائي</h3>';
+  for(let i=0;i<quarter.length;i+=2){
+    qHtml += `<label>${quarter[i]} ضد ${quarter[i+1]}: 
+      <select class="qmatch">
+        <option value="">اختر الفائز</option>
+        <option>${quarter[i]}</option>
+        <option>${quarter[i+1]}</option>
+      </select></label><br>`;
+  }
+  document.getElementById('quarterfinals').innerHTML = qHtml;
+
+  // نظرة سريعة لتوليد نصف النهائي والنهائي بعد اختيار ربع النهائي
+  // يمكن لاحقًا إضافة زر لتحديث نصف النهائي تلقائيًا بعد اختيار الفائز
+  document.getElementById('selected-teams').innerHTML = `فرق ربع النهائي: ${quarter.join('، ')}`;
+}
+
+// نسخ رابط المشاركة
+function shareLink(){
+  const url = window.location.href + "?t=" + new Date().getTime();
+  navigator.clipboard.writeText(url);
+  alert("تم نسخ رابط المشاركة: " + url);
+}
+</script>
+
+</body>
+</html>
